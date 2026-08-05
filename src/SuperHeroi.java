@@ -36,6 +36,23 @@ public class SuperHeroi extends Personagem {
     private String revelarIdentidade(){
         return ("nome " + nome );
     }
+    
+    public String usarHabilidade(String nomeHabilidade){
+        for(String habilidade : habilidades){
+            if(habilidade == nomeHabilidade){
+                return ("usando a habilidade: " + nomeHabilidade);
+            }
+        }
+    }
+
+    @Override
+    public void agir(){
+        usarHabilidade();
+    }
+
+
+
+
     @Override
     public String apresentar() {
         return ("Eu sou o heroi " + getIdentidade() + "Do sexo "+ getSexo() + "Com a altura de" + altura +

@@ -26,4 +26,8 @@ public abstract class Personagem {
         return this.sexo;
     }
     public abstract String apresentar();
+
+    public abstract void agir();
+    public abstract String usarHabilidade();
+
 }
