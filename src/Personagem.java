@@ -1,7 +1,7 @@
 public abstract class Personagem {
-    private String nome;
-    private Sexo sexo;
-    private double altura;
+    protected String nome;
+    protected Sexo sexo;
+    protected double altura;
 
     public Personagem(String nome, double altura){
         if(nome.isEmpty()){
@@ -15,6 +15,8 @@ public abstract class Personagem {
             throw new IllegalArgumentException("Altura inválida");
         }
     }
+
+
 
     public void setSexo(Sexo sexo){
         this.sexo = sexo;

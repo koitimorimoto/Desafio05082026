@@ -1,29 +1,44 @@
+import jdk.jshell.PersistentSnippet;
+
 import java.util.ArrayList;
 import java.util.List;
 
-public class SuperHeroi {
-    private String nome;
-    private int sexo;                // 1=Mulher, 2=Homem, 3=Outro, 4=Prefiro não dizer
-    private double altura;
+public class SuperHeroi extends Personagem {
     private boolean identidadeSecreta;
     private List<String> habilidades;
+    private String nomeDeGuerra;
 
-    public String getIdentidade(){
-        return "??? (identidade protegida)";
+
+
+    public SuperHeroi(String nome, double altura, boolean identidadeSecreta, String nomeDeGuerra){
+        super(nome, altura);
+        this.identidadeSecreta = identidadeSecreta;
+        this.nomeDeGuerra = nomeDeGuerra;
     }
 
-    public void revelarIdentidade(){
-        System.out.println("nome " + nome);
+    public void setHabilidades(List<String> habilidades) {
+        this.habilidades = habilidades;
     }
 
     public List<String> getHabilidades(){
         return new ArrayList<>(this.habilidades);
     }
-    
-    public void mostrar() {
-        System.out.println(nome + " - " + sexo + " - " + altura);
-        for (int i = 0; i < habilidades.length; i++) {
-            System.out.println(habilidades[i]);
+
+
+    public String getIdentidade() {
+        if (identidadeSecreta) {
+            return "??? (identidade protegida)";
+
         }
+        return revelarIdentidade();
+    }
+
+    private String revelarIdentidade(){
+        return ("nome " + nome );
+    }
+    @Override
+    public String apresentar() {
+        return ("Eu sou o heroi " + getIdentidade() + "Do sexo "+ getSexo() + "Com a altura de" + altura +
+                "minhas habilidades são " + getHabilidades());
     }
 }
