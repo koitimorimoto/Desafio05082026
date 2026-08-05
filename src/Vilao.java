@@ -1,5 +1,6 @@
 public class Vilao extends Personagem{
     private int nivelDeAmeaca;
+
     public Vilao(String nome, double altura, int nivelDeAmeaca){
         super(nome, altura);
         if(nivelDeAmeaca < 0 || nivelDeAmeaca > 10){
@@ -13,6 +14,12 @@ public class Vilao extends Personagem{
     public int getNivelDeAmeaca() {
         return nivelDeAmeaca;
     }
+
+    @Override
+    public void agir(){
+        System.out.println("Vilao atcar " + getNivelDeAmeaca());
+    }
+
 
     @Override
     public String apresentar() {

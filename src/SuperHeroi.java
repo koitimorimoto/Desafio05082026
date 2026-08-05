@@ -37,17 +37,23 @@ public class SuperHeroi extends Personagem {
         return ("nome " + nome );
     }
     
-    public String usarHabilidade(String nomeHabilidade){
-        for(String habilidade : habilidades){
-            if(habilidade == nomeHabilidade){
-                return ("usando a habilidade: " + nomeHabilidade);
-            }
+    public String usarHabilidade(String habilidade){
+
+        if (habilidades.contains(habilidade)) {
+            return (getIdentidade() + "usou a habilidade " + this.habilidades.get(habilidade));
+        }
+    }
+
+    public String usarHabilidade(int indice) {
+        if (indice >= 0 && indice < habilidades.size()) {
+            return ("eu uso a habilidade " + this.habilidades.get(indice));
         }
     }
 
     @Override
     public void agir(){
-        usarHabilidade();
+        usarHabilidade(String habilidade);
+        usarHabilidade(int indice)
     }
 
 
