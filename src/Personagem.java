@@ -22,6 +22,14 @@ public abstract class Personagem {
         return "Personagem [nome=" + nome + ", altura=" + altura + "]";
     }
 
+    public String getNome() {
+        return nome;
+    }
+
+    public double getAltura() {
+        return altura;
+    }
+
     public void setSexo(Sexo sexo){
         this.sexo = sexo;
     }
@@ -29,7 +37,10 @@ public abstract class Personagem {
     public Sexo getSexo(){
         return this.sexo;
     }
+
     public abstract String apresentar();
     public abstract void agir();
 
+    public abstract boolean isHeroi();
+    public abstract String getIdentificador();
 }
